@@ -1,4 +1,4 @@
-import { asset } from '@/lib/base'
+import resumeUrl from '@/assets/Resume-Veera-UX-Designer.pdf?url'
 const img = (id: string) => `https://framerusercontent.com/images/${id}`
 
 export type Project = {
@@ -126,8 +126,9 @@ export const about = {
     { value: 15, suffix: '+', label: 'Years in UX/Product Design' },
     { value: 10, suffix: '+', title: '0→1 Initiatives', label: 'AI · Cybersecurity · Identity' },
   ] as { value: number; suffix: string; title?: string; label: string }[],
-  // Served from public/resume; opens in a new tab.
-  resume: asset('resume/Resume-Veera-UX-Designer.pdf'),
+  // Imported so the build fingerprints the URL: a new resume gets a new address,
+  // so browsers can never show a cached old copy. Opens in a new tab.
+  resume: resumeUrl,
   experience: [
     {
       period: 'Jan 2025 - Present',
