@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+/* Dark mode follows the .dark class next-themes puts on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+ * shadcn base tokens (neutral) — what beUI components are styled against.
+ * Ink / muted are tuned to the portfolio's palette.
+ * ------------------------------------------------------------------------- */
+:root {
+  --radius: 0.625rem;
+  --background: #fbfbfa;
+  --foreground: #16191e;
+  --card: #ffffff;
+  --card-foreground: #222831;
+  --popover: #ffffff;
+  --popover-foreground: #222831;
+  --primary: #222831;
+  --primary-foreground: #fafafa;
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: #222831;
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: #6b6f76;
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: #222831;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e9e9e6;
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+
+  /* beUI theme additions (https://beui.dev/r/theme.json) */
+  --border-strong: oklch(15% 0 0 / 0.12);
+  --neon: oklch(80% 0.22 145);
+  --success: oklch(70% 0.18 155);
+  --warning: oklch(78% 0.18 75);
+  --glass-bg: oklch(99% 0 0 / 0.55);
+  --glass-border: oklch(15% 0 0 / 0.08);
+  --glass-strong-bg: rgb(255 255 255 / 0.7);
+  --glass-thin-bg: rgb(255 255 255 / 0.45);
+
+  /* Portfolio tokens (each has a dark value below). */
+  --ink: #16191e;
+  --body: #3b4048;
+  --soft: #6b6f76;
+  --faint: #b3b3b8;
+  --line: #e9e9e6;
+  --surface: #ffffff; /* cards, panels, figure frames */
+  --surface-sunk: #e9e7e2; /* the darker end of image tiles */
+  --grid-line: rgb(22 25 30 / 0.05);
+  --grid-fill: rgb(22 25 30 / 0.028);
+  --shadow-rgb: 16 24 40;
+  --amber-ink: #b7791f;
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+ * Dark theme: warm near-black page, slightly lifted surfaces, softened text.
+ * ------------------------------------------------------------------------- */
+.dark {
+  --background: #0e1013;
+  --foreground: #eceef1;
+  --card: #16191d;
+  --card-foreground: #eceef1;
+  --popover: #1b1e23;
+  --popover-foreground: #eceef1;
+  --primary: #eceef1;
+  --primary-foreground: #121417;
+  --secondary: #1d2026;
+  --secondary-foreground: #eceef1;
+  --muted: #1d2026;
+  --muted-foreground: #9aa0a8;
+  --accent: #1d2026;
+  --accent-foreground: #eceef1;
+  --border: #262a31;
+  --input: #2a2e35;
+  --ring: #5b616b;
+  --border-strong: rgb(255 255 255 / 0.14);
+  --glass-bg: rgb(24 27 32 / 0.62);
+  --glass-border: rgb(255 255 255 / 0.08);
+  --glass-strong-bg: rgb(24 27 32 / 0.72);
+  --glass-thin-bg: rgb(24 27 32 / 0.45);
+
+  --ink: #eceef1;
+  --body: #c3c8cf;
+  --soft: #959ba4;
+  --faint: #5f6670;
+  --line: #262a31;
+  --surface: #16191d;
+  --surface-sunk: #0f1114;
+  --grid-line: rgb(255 255 255 / 0.03);
+  --grid-fill: rgb(255 255 255 / 0.018);
+  --shadow-rgb: 0 0 0;
+  --amber-ink: #f0b54a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-border-strong: var(--border-strong);
+  --color-neon: var(--neon);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-soft: var(--soft);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@theme {
+  --font-splash: "Splash", cursive;
+  --font-caveat: "Caveat", cursive;
+  --font-ubuntu: "Ubuntu", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --color-link: #4285f4;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap, 1rem))); }
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 24px 60px -24px rgb(0 0 0 / 0.25);
+}
+/* ---------------------------------------------------------------------------
+ * Page container: the one width every page shares.
+ * Content is 680px wide on desktop; below that it fills the screen (100%)
+ * minus a gutter that grows a little on larger phones/tablets.
+ * ------------------------------------------------------------------------- */
+:root {
+  --page-content: 680px;
+  --page-gutter: 1rem;
+}
+@media (min-width: 640px) {
+  :root { --page-gutter: 1.5rem; }
+}
+@utility page {
+  width: 100%;
+  max-width: calc(var(--page-content) + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+@utility scrollbar-hide {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+@utility press {
+  transition: transform 120ms var(--ease-out);
+  &:active { transform: scale(0.97); }
+}
+
+* { border-color: var(--border); }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-ubuntu);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: #4285f426; color: inherit; }
+
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+body { font-feature-settings: "ss01", "cv11"; }
+
+/* Film grain: barely-there texture that keeps the off-white from feeling flat. */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E");
+}
+
+/* Slow-drifting light behind the hero. */
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(40px, 18px, 0) scale(1.08); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-36px, 12px, 0) scale(1.06); }
+}
+.glow-a { animation: drift-a 18s ease-in-out infinite; }
+.glow-b { animation: drift-b 22s ease-in-out infinite; }
+
+/* Preview surface: layered hairline + soft ambient shadow. */
+.preview-surface {
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.045),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.7),
+    0 1px 2px rgb(var(--shadow-rgb) / 0.04),
+    0 12px 28px -16px rgb(var(--shadow-rgb) / 0.18);
+}
+.dark .preview-surface {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.04),
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 14px 30px -16px rgb(0 0 0 / 0.6);
+}
+
+/* Grain is black noise; in dark mode flip it so it still reads as texture. */
+.dark .grain { mix-blend-mode: screen; filter: invert(1); opacity: 0.025; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-a, .glow-b { animation: none; }
+}
