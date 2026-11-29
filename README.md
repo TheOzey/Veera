@@ -13,7 +13,7 @@ npm run dev
 
 ```bash
 npm run build                          # site served from a domain root
-BASE_PATH=/UX-Portfolio/ npm run build # site served from a sub-path (GitHub Pages)
+BASE_PATH=/Veera/ npm run build # site served from a sub-path (GitHub Pages)
 ```
 
 Pushing to `main` deploys to GitHub Pages via `.github/workflows/deploy.yml`.
